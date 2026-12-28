@@ -545,6 +545,24 @@ public class RunTracker
 		return total;
 	}
 
+	public long getBossStartTotalElapsedMs(long nowMs)
+	{
+		long total = 0;
+		for (int i = bossSplitIndex(1); i < splits.length; i++)
+		{
+			SplitData split = splits[i];
+			if (split.isComplete())
+			{
+				total += split.getElapsedMs(split.getEndTimeMs());
+			}
+			else if (split.isActive())
+			{
+				total += split.getElapsedMs(nowMs);
+			}
+		}
+		return total;
+	}
+
 	public Long getTotalPersonalBest(PersonalBestStore store)
 	{
 		List<MoonsBoss> route = getRouteOrder();

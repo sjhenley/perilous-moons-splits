@@ -64,6 +64,18 @@ public class RunTrackerTest
 	}
 
 	@Test
+	public void bossStartTotalExcludesFirstPrepSplit()
+	{
+		RunTracker tracker = new RunTracker();
+		tracker.beginRun(0);
+		tracker.onBossCombatStarted(10_000);
+		tracker.onBossKilled(MoonsBoss.BLOOD, 30_000);
+
+		assertEquals(40_000, tracker.getTotalElapsedMs(40_000));
+		assertEquals(30_000, tracker.getBossStartTotalElapsedMs(40_000));
+	}
+
+	@Test
 	public void completedRunKeepsResultsAfterChestLoot()
 	{
 		RunTracker tracker = new RunTracker();

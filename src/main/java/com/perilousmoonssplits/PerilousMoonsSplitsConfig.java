@@ -29,6 +29,16 @@ public interface PerilousMoonsSplitsConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "showBossStartTotal",
+		name = "Show boss-start total",
+		description = "Show a second running total starting from the first boss split"
+	)
+	default boolean showBossStartTotal()
+	{
+		return false;
+	}
+
+	@ConfigItem(
 		keyName = "overlayWidth",
 		name = "Overlay width",
 		description = "Width of the overlay panel in pixels"

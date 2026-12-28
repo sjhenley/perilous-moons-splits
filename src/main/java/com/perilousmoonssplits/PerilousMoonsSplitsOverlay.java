@@ -104,6 +104,18 @@ class PerilousMoonsSplitsOverlay extends OverlayPanel
 				.build());
 		}
 
+		SplitData boss1Split = runTracker.getSplits()[RunTracker.bossSplitIndex(1)];
+		if (config.showBossStartTotal() && (boss1Split.isActive() || boss1Split.isComplete()))
+		{
+			long bossStartTotalMs = runTracker.getBossStartTotalElapsedMs(nowMs);
+			panelComponent.getChildren().add(LineComponent.builder()
+				.left("Since Boss 1")
+				.right(SplitData.formatDuration(bossStartTotalMs))
+				.leftColor(Color.YELLOW)
+				.rightColor(Color.YELLOW)
+				.build());
+		}
+
 		panelComponent.getChildren().add(LineComponent.builder()
 			.left("Route PBs")
 			.right(config.showRoutePersonalBests() ? "Shown" : "Hidden")
